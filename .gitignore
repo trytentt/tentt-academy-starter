@@ -1,0 +1,9 @@
+# Keys
+.env
+
+# Your lists and outputs
+data/*
+!data/.gitkeep
+
+.DS_Store
+__pycache__/

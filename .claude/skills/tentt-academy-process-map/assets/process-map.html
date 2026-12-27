@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Process map</title>
+<!-- Tentt Academy process map renderer. Only edit the MAP object below. -->
+<style>
+  :root { --ink:#0A0A0B; --ink2:#3F3F46; --muted:#71717A; --faint:#A1A1AA; --line:#E4E4E7; --panel:#F6F6F4; --accent:#1A5CFF; --sticky:#FFF7C2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Geist", "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; padding: 40px; }
+  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 28px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 70ch; line-height: 1.45; }
+  .key { flex: none; background: var(--panel); border-radius: 12px; padding: 14px 18px; font-size: 12.5px; color: var(--ink2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+  .key b { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  .key div { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+  .key i { display: inline-block; width: 30px; height: 15px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--ink); flex: none; }
+  .key i.new { box-shadow: 0 0 0 2px var(--accent); }
+  .key i.later { box-shadow: none; border: 1.5px dashed var(--faint); background: transparent; }
+  .key i.dec { width: 13px; height: 13px; transform: rotate(45deg); margin: 0 8.5px; border-radius: 2px; }
+  .key i.ho { height: 0; box-shadow: none; border-top: 2px solid var(--accent); border-radius: 0; }
+  .key i.brk { width: 15px; height: 15px; border-radius: 50%; background: var(--accent); box-shadow: none; margin: 0 7.5px; }
+  .frame { overflow-x: auto; border: 1.5px solid var(--ink); border-radius: 14px; padding: 18px 22px 22px; margin-bottom: 28px; break-inside: avoid; }
+  .frame h2 { font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+  .frame h2 span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .se { display: flex; justify-content: space-between; margin: 12px 0 6px; font-size: 13px; }
+  .se span { border: 1.5px solid var(--ink); border-radius: 99px; padding: 5px 14px; }
+  .se em { font-style: normal; color: var(--muted); margin-right: 6px; }
+  .board { position: relative; }
+  .lane { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); display: flex; align-items: center; font-size: 13px; font-weight: 500; color: var(--muted); padding-left: 2px; }
+  .lane:last-of-type { border-bottom: 1px solid var(--line); }
+  .card { position: absolute; z-index: 2; background: #fff; border-radius: 9px; padding: 8px 10px; font-size: 13px; line-height: 1.3; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.04); display: flex; flex-direction: column; justify-content: center; }
+  .card b { font-weight: 400; font-size: 11px; color: var(--faint); margin-bottom: 2px; }
+  .card.new { box-shadow: 0 0 0 2px var(--accent), 0 6px 16px -10px rgba(26,92,255,.6); } .card.new b { color: var(--accent); }
+  .card.later { box-shadow: none; border: 1.5px dashed var(--faint); color: var(--muted); background: #fff; }
+  .card.brkd { box-shadow: 0 0 0 2px var(--accent); } .card.brkd b { color: var(--accent); }
+  .card.dec { background: transparent; box-shadow: none; align-items: center; text-align: center; padding: 0 22px; }
+  .card.dec { z-index: 2; } .card.dec svg.dia { position: absolute; inset: -6px -2px; width: calc(100% + 4px); height: calc(100% + 12px); z-index: -1; overflow: visible; }
+  .card.dec svg.dia polygon { fill: #fff; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  .card.dec.new svg.dia polygon { stroke: var(--accent); stroke-width: 2; }
+  .card.dec.later svg.dia polygon { stroke: var(--faint); stroke-dasharray: 5 4; }
+  .card.dec.later { border: none; }
+  .card em { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 11px; display: grid; place-items: center; }
+  svg.arrows { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
+  svg.arrows text { font-size: 11px; fill: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 18px; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11.5px; padding: 0 10px 6px 0; border-bottom: 1px solid var(--ink); }
+  td { border-bottom: 1px solid var(--line); padding: 7px 10px 7px 0; vertical-align: top; color: var(--ink2); line-height: 1.35; }
+  td.n { color: var(--accent); width: 34px; }
+  .bl { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10px; }
+  .breaks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .breaks span { display: flex; align-items: center; gap: 6px; }
+  footer { font-size: 11px; color: var(--faint); margin-top: 10px; }
+  @media print { body { padding: 0; } @page { size: A4 landscape; margin: 12mm; } .frame { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<script>
+/* ===== EDIT ONLY THIS OBJECT =====
+   title, subtitle: shown at the top.
+   maps: one or two frames, usually "Today" then "Target".
+   Each map: name, note (short line), start, end, lanes (top to bottom), steps.
+   Each step:
+     id      unique, e.g. "1"
+     lane    must match one of the lanes
+     text    the action, verb first ("Paste contacts into the sequencer")
+     type    "step" (default) or "decision" (a yes/no question, e.g. "Fit?")
+     status  "current" (default), "new" (target map: in the first build), "later" (target map: not in the first build)
+     brk     optional break letter: A copy and paste, B waiting, C no owner, D not written back, E no reason
+     col     optional column override (defaults to the step's position in the list)
+     next    ids of the steps that follow; for a decision use labels, e.g. next: ["4","9"], labels: {"4":"yes","9":"no"}
+     details optional { trigger, owner, tool, output, handoff }
+*/
+const MAP = {
+  title: "Ledgerly · outbound process",
+  subtitle: "From contact picked to deal created. Example map from Tentt Academy Module 2 (Ledgerly is made up for teaching).",
+  maps: [
+    {
+      name: "Today", note: "What actually happens",
+      start: "Contact picked", end: "Deal created",
+      lanes: ["SDR", "Database", "Sequencer", "AE", "HubSpot"],
+      steps: [
+        { id: "1", lane: "Database", text: "Export contacts by job title", brk: "E", next: ["2"],
+          details: { trigger: "Start of the month", owner: "SDR", tool: "Database", output: "CSV of contacts, titles only", handoff: "SDR researches them" } },
+        { id: "2", lane: "SDR", text: "Research each on LinkedIn", brk: "B", next: ["3"],
+          details: { trigger: "New CSV", owner: "SDR", tool: "LinkedIn", output: "Notes, not saved anywhere", handoff: "SDR pastes into sequencer" } },
+        { id: "3", lane: "Sequencer", text: "Paste into the sequencer", brk: "A", next: ["4"],
+          details: { trigger: "New CSV", owner: "SDR", tool: "Sequencer", output: "Contacts, no fit data", handoff: "None" } },
+        { id: "4", lane: "SDR", text: "Reply lands in SDR's inbox", next: ["5"],
+          details: { trigger: "Prospect replies", owner: "SDR", tool: "Email", output: "Reply in inbox", handoff: "SDR decides" } },
+        { id: "5", lane: "AE", text: "SDR forwards good replies", brk: "C", next: ["6"],
+          details: { trigger: "Good reply", owner: "Nobody", tool: "Email", output: "Forwarded email", handoff: "AE, if they see it" } },
+        { id: "6", lane: "HubSpot", text: "Deal created, sometimes", brk: "D",
+          details: { trigger: "AE remembers", owner: "AE", tool: "HubSpot", output: "Deal, often no source", handoff: "None" } }
+      ]
+    },
+    {
+      name: "Target", note: "First build in blue, later steps dashed",
+      start: "Accounts pulled", end: "Deal created",
+      lanes: ["SDR", "Data", "Sequencer", "AE", "HubSpot"],
+      steps: [
+        { id: "1", lane: "Data", text: "Pull accounts on ICP rules", status: "new", next: ["2"] },
+        { id: "2", lane: "Data", text: "Enrich and check fit", status: "new", next: ["3"] },
+        { id: "3", lane: "Data", text: "Fit?", type: "decision", status: "new", next: ["4"], labels: { "4": "yes" } },
+        { id: "4", lane: "Data", text: "Find and verify contacts", status: "new", next: ["5"] },
+        { id: "5", lane: "Sequencer", text: "Add with a campaign ID", status: "new", next: ["6"] },
+        { id: "6", lane: "SDR", text: "SDR works the replies", next: ["7"] },
+        { id: "7", lane: "AE", text: "Route to the AE", status: "later", next: ["8"] },
+        { id: "8", lane: "HubSpot", text: "Log with campaign ID", status: "later" }
+      ]
+    }
+  ]
+};
+/* ===== END OF EDITABLE PART ===== */
+</script>
+
+<header>
+  <div><h1 id="title"></h1><p id="subtitle"></p></div>
+  <div class="key"><b>Key</b>
+    <div><i></i>A step</div>
+    <div><i class="new"></i>New step (first build)</div>
+    <div><i class="later"></i>Later, not in the first build</div>
+    <div><i class="dec"></i>A decision (yes or no)</div>
+    <div><i class="ho"></i>A handoff between lanes</div>
+    <div><i class="brk"></i>A break, lettered A to E</div>
+  </div>
+</header>
+<main id="maps"></main>
+<footer>Breaks: A copy and paste · B waiting · C no owner · D not written back · E no reason. Made with the Tentt Academy process map skill.</footer>
+
+<script>
+const BREAKS = { A: "Copy and paste", B: "Waiting", C: "No owner", D: "Not written back", E: "No reason" };
+const LANE_W = 110, CARD_H = 62, ROW_H = 96;
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.getElementById("title").textContent = MAP.title || "Process map";
+document.getElementById("subtitle").textContent = MAP.subtitle || "";
+
+MAP.maps.forEach((m, mi) => {
+  const steps = m.steps.map((s, k) => ({ ...s, col: s.col ?? k, row: m.lanes.indexOf(s.lane) }));
+  steps.forEach((s) => { if (s.row < 0) console.warn(`Step ${s.id}: lane "${s.lane}" is not in lanes`); });
+  const cols = Math.max(...steps.map((s) => s.col)) + 1;
+  const avail = Math.max(900, document.getElementById("maps").clientWidth - 48);
+  const COL_W = Math.max(150, Math.min(210, (avail - LANE_W) / cols)), CARD_W = COL_W - 28;
+  const W = LANE_W + cols * COL_W, H = m.lanes.length * ROW_H;
+  let num = 0; const nums = {}; steps.forEach((s) => { if (s.type !== "decision") nums[s.id] = String(++num).padStart(2, "0"); });
+  const frame = document.createElement("section");
+  frame.className = "frame";
+  frame.innerHTML = `<h2>${esc(m.name)}<span>${esc(m.note || "")}</span></h2>
+    <div class="se"><span><em>Start</em>${esc(m.start || "")}</span><span><em>End</em>${esc(m.end || "")}</span></div>
+    <div class="board" style="width:${W}px;height:${H}px"></div>`;
+  document.getElementById("maps").appendChild(frame);
+  const board = frame.querySelector(".board");
+  m.lanes.forEach((l, r) => board.insertAdjacentHTML("beforeend", `<div class="lane" style="top:${r * ROW_H}px;height:${ROW_H}px">${esc(l)}</div>`));
+  const pos = {};
+  steps.forEach((s, k) => {
+    const x = LANE_W + s.col * COL_W + (COL_W - CARD_W) / 2, y = Math.max(0, s.row) * ROW_H + (ROW_H - CARD_H) / 2;
+    pos[s.id] = { x, y, s };
+    const cls = ["card", s.type === "decision" ? "dec" : "", s.status === "new" ? "new" : s.status === "later" ? "later" : "", s.brk && s.status !== "new" && s.status !== "later" ? "brkd" : ""].join(" ");
+    board.insertAdjacentHTML("beforeend", `<div class="${cls}" style="left:${x}px;top:${y}px;width:${CARD_W}px;height:${CARD_H}px">${s.type === "decision" ? `<svg class="dia" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,0 100,50 50,100 0,50"/></svg>` : `<b class="mono">${nums[s.id]}</b>`}${esc(s.text)}${s.brk ? `<em class="mono">${esc(s.brk)}</em>` : ""}</div>`);
+  });
+  let svg = `<svg class="arrows" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
+    <marker id="a${mi}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A5CFF"/></marker>
+    <marker id="g${mi}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F3F46"/></marker></defs>`;
+  steps.forEach((s) => (s.next || []).forEach((n) => {
+    const a = pos[s.id], b = pos[n]; if (!b) return;
+    const handoff = a.s.row !== b.s.row, color = handoff ? "#1A5CFF" : "#3F3F46", mk = handoff ? `a${mi}` : `g${mi}`;
+    const dash = b.s.status === "later" ? ' stroke-dasharray="5 4"' : "";
+    let d, lx, ly;
+    if (b.s.col > a.s.col) {
+      const x1 = a.x + CARD_W, y1 = a.y + CARD_H / 2, x2 = b.x, y2 = b.y + CARD_H / 2, mx = (x1 + x2) / 2;
+      d = a.s.row === b.s.row ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} L${mx},${y1} L${mx},${y2} L${x2},${y2}`; lx = x1 + 4; ly = y1 - 7;
+    } else {
+      const x1 = a.x + CARD_W / 2, y1 = a.y + (b.s.row > a.s.row ? CARD_H : 0), x2 = b.x + CARD_W / 2, y2 = b.y + (b.s.row > a.s.row ? 0 : CARD_H);
+      d = `M${x1},${y1} L${x2},${y2}`; lx = x1 + 6; ly = (y1 + y2) / 2;
+    }
+    svg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.6"${dash} marker-end="url(#${mk})"/>`;
+    if (s.labels && s.labels[n]) svg += `<text x="${lx}" y="${ly}">${esc(s.labels[n])}</text>`;
+  }));
+  board.insertAdjacentHTML("beforeend", svg + "</svg>");
+  const used = [...new Set(steps.filter((s) => s.brk).map((s) => s.brk))].sort();
+  if (used.length) frame.insertAdjacentHTML("beforeend", `<div class="breaks">${used.map((b) => `<span><i class="bl mono">${b}</i>${BREAKS[b] || ""}</span>`).join("")}</div>`);
+  const withDetails = steps.filter((s) => s.details);
+  if (withDetails.length) {
+    frame.insertAdjacentHTML("beforeend", `<table><tr><th>#</th><th>Step</th><th>Lane</th><th>Trigger</th><th>Owner</th><th>Tool</th><th>Output</th><th>Handoff</th><th>Break</th></tr>${withDetails.map((s) => {
+      const d = s.details;
+      return `<tr><td class="n mono">${nums[s.id] || "◇"}</td><td>${esc(s.text)}</td><td>${esc(s.lane)}</td><td>${esc(d.trigger)}</td><td>${esc(d.owner)}</td><td>${esc(d.tool)}</td><td>${esc(d.output)}</td><td>${esc(d.handoff)}</td><td>${s.brk ? `<span class="bl mono">${esc(s.brk)}</span> ${BREAKS[s.brk] || ""}` : ""}</td></tr>`;
+    }).join("")}</table>`);
+  }
+});
+</script>
+</body>
+</html>
