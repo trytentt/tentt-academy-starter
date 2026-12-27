@@ -40,6 +40,7 @@ data/              your lists and outputs (kept out of git)
 | 5. APIs, JSON and webhooks | `tentt-academy-m5-apis-webhooks` | Read API docs, fix errors, send data into a sheet with no duplicates |
 | 6. How LLMs work, what they cost, where they fail | `tentt-academy-m6-llms` | Score accounts with an AI step, and cost it per row |
 | 7. Choosing your tools | `tentt-academy-m7-choosing-tools` | Pick a tool for every box on your target map |
+| 8. Unit economics of a system | `tentt-academy-m8-unit-economics` | Work out cost per meeting and the volume to hit a goal |
 
 Each skill teaches its lesson, helps you do the work, checks it and quizzes you. The videos, written lessons and resources for each one are in the [Skool community](https://www.skool.com/learn-gtme-5058).
 
