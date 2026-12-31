@@ -1,6 +1,6 @@
 # Module 8 breakdown
 
-**Format:** a written lesson on Skool, with no video. Members work through it with the unit economics workbook (PDF, 4 pages), the reverse-funnel calculator (CSV with formulas, opens in Google Sheets or Excel), the prompts and this skill.
+**Format:** a written lesson in Tentt Academy, with no video. Members work through it with the unit economics workbook (PDF, 4 pages), the reverse-funnel calculator (CSV with formulas, opens in Google Sheets or Excel), the prompts and this skill.
 
 ## Intro
 A system isn't finished until you know what each meeting costs and how many you need. Without those you can't tell a client whether it's working, price the work, or say what to fix first. Ledgerly is the worked example, and every number in it is an example.

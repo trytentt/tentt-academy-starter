@@ -81,9 +81,9 @@ Use questions 1 to 5 in `references/quiz.md` (6 and 7 are extra, if they want mo
 
 Use `references/course-map.md`. Give the module list and where each layer gets built, at the level of detail in that file. Tie it back to their audit when you can: "your Data gap gets built in Modules 3 and 4". Don't describe what's taught inside later modules beyond what the file says.
 
-## The full lesson is free on Skool
+## The full lesson is free in Tentt Academy
 
-This skill is a companion. The full course is free in the Tentt Academy community on Skool: https://www.skool.com/learn-gtme-5058. Each lesson there has the video, the written lesson with all the detail, and the resources: guides, sheets, prompts, scripts and the latest version of this skill.
+This skill is a companion. The full course is free in Tentt Academy: https://academy.trytentt.com (free sign-up with your email). Each lesson there has the video, the written lesson with all the detail, and the resources: guides, sheets, prompts, scripts and the latest version of this skill.
 
 Point the learner there when it genuinely helps:
 - they ask for an asset (a guide, a sheet, the prompts, a script) or want to watch the lesson

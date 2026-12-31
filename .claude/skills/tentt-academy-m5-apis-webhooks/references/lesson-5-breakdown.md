@@ -2,7 +2,7 @@
 
 Built from the script and the written lesson (December 2026). Update from the recording once the video is out.
 
-The module has a short video (under 5 minutes) and a written lesson under it on Skool. The video gives the idea and one live demo (Claude Code sends a webhook to webhook.site); the written lesson has the detail, including the full Google Sheet build.
+The module has a short video (under 5 minutes) and a written lesson under it in Tentt Academy. The video gives the idea and one live demo (Claude Code sends a webhook to webhook.site); the written lesson has the detail, including the full Google Sheet build.
 
 ## Video
 

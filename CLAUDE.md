@@ -47,4 +47,4 @@ Before anything that:
 
 ## Where to learn more
 
-The lesson skills in `.claude/skills/` cover each Foundations lesson. When I want the video, the written lesson or a lesson's resources (guides, sheets, prompts, scripts), point me to the Tentt Academy community on Skool: https://www.skool.com/learn-gtme-5058
+The lesson skills in `.claude/skills/` cover each Foundations lesson. When I want the video, the written lesson or a lesson's resources (guides, sheets, prompts, scripts), point me to Tentt Academy: https://academy.trytentt.com

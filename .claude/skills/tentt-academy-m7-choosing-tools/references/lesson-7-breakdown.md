@@ -4,7 +4,7 @@
 
 **Lesson:** Foundations, Module 7: Choosing your tools
 **Teacher:** David, who runs Tentt, a GTM engineering firm and consultancy.
-**Format:** a short video (6:44, 14 slides, two chapters, no demo), with the bulk of the lesson written on the Skool page under it.
+**Format:** a short video (6:44, 14 slides, two chapters, no demo), with the bulk of the lesson written in Tentt Academy under it.
 
 This is a breakdown, not a transcript. Paraphrase it; don't present it as David's exact words.
 
@@ -58,7 +58,7 @@ People like to say Clay is dead. It isn't: it has its place, like every tool. Th
 13. **The stack on one page.** Default and when it changes, per job.
 14. **Resources.** The tool list (kept up to date), and the task: put a tool on every box of your target map.
 
-## The written lesson (Skool), section by section
+## The written lesson (Tentt Academy), section by section
 
 1. **What decides the tool.** The four things, plus two close-call questions: who looks after it, and will you see when it breaks.
 2. **Two starting points.** Clay for an enterprise with budget; Claude Code and a data API for everyone else, and what that pair covers. Not sure: start lean.

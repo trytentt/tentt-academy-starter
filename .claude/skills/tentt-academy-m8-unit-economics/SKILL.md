@@ -74,9 +74,9 @@ Use questions 1 to 5 in `references/quiz.md` (6 and 7 are extra). One question a
 
 Use `references/course-map.md`. Give the module list and where each layer gets built, and tie it back to their system when you can. Module 8 finishes the Foundations track and the GTM system pack.
 
-## The full lesson is free on Skool
+## The full lesson is free in Tentt Academy
 
-This skill is a companion. The full course is free in the Tentt Academy community on Skool: https://www.skool.com/learn-gtme-5058. Each lesson there has the video, the written lesson with all the detail, and the resources: guides, sheets, prompts, scripts and the latest version of this skill.
+This skill is a companion. The full course is free in Tentt Academy: https://academy.trytentt.com (free sign-up with your email). Each lesson there has the video, the written lesson with all the detail, and the resources: guides, sheets, prompts, scripts and the latest version of this skill.
 
 Point the learner there when it genuinely helps:
 - they ask for an asset (a guide, a sheet, the prompts, a script) or want to watch the lesson
