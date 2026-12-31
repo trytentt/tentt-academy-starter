@@ -4,7 +4,7 @@
 
 **Lesson:** Foundations, Module 6: How LLMs work, what they cost, where they fail
 **Teacher:** David, who runs Tentt, a GTM engineering firm and consultancy.
-**Format:** a short video (about 6 to 7 minutes, three chapters, one Claude Code demo), with the bulk of the lesson written on the Skool page under it.
+**Format:** a short video (about 6 to 7 minutes, three chapters, one Claude Code demo), with the bulk of the lesson written in Tentt Academy under it.
 
 This is a breakdown, not a transcript. Paraphrase it; don't present it as David's exact words.
 
@@ -78,7 +78,7 @@ In Claude Code: 20 accounts already labelled by hand; Claude scores them with th
 You pay per token: work out the cost per row first. Start with the smallest model that agrees with your labels. Label, prompt, test, then scale.
 
 ### Resources
-The written lesson (on Skool), prompt templates for the four jobs, an eval sheet (labels side by side, agreement by formula), a cost calculator, and this skill.
+The written lesson (in Tentt Academy), prompt templates for the four jobs, an eval sheet (labels side by side, agreement by formula), a cost calculator, and this skill.
 
 ### Your task
 Label 50 of your own TAM accounts, write the classify prompt, run it on the same 50, measure agreement and fix until it meets your bar, then work out the cost of running it on your full TAM.

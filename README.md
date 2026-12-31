@@ -2,9 +2,9 @@
 
 The repo to build your go-to-market system from. Clone it, open it in Claude Code, and you have every Foundations lesson skill plus the house rules a real system needs: keys kept out of code, every loop capped, every row keyed, nothing run at volume before it's tested.
 
-It goes with the free Foundations track of [Tentt Academy](https://trytentt.com).
+It goes with the free Foundations track of [Tentt Academy](https://academy.trytentt.com).
 
-> **The full course is free on Skool.** Every lesson has the video, the written lesson and the resources: guides, sheets, prompts and scripts. Join here: **[skool.com/learn-gtme-5058](https://www.skool.com/learn-gtme-5058)**
+> **The full course is free in Tentt Academy.** Every lesson has the video, the written lesson, AI-ready transcripts and the resources: guides, sheets, prompts and scripts. Sign up free: **[academy.trytentt.com](https://academy.trytentt.com)**
 
 ## Set up (5 minutes)
 
@@ -42,11 +42,11 @@ data/              your lists and outputs (kept out of git)
 | 7. Choosing your tools | `tentt-academy-m7-choosing-tools` | Pick a tool for every box on your target map |
 | 8. Unit economics of a system | `tentt-academy-m8-unit-economics` | Work out cost per meeting and the volume to hit a goal |
 
-Each skill teaches its lesson, helps you do the work, checks it and quizzes you. The videos, written lessons and resources for each one are in the [Skool community](https://www.skool.com/learn-gtme-5058).
+Each skill teaches its lesson, helps you do the work, checks it and quizzes you. The videos, written lessons and resources for each one are in [Tentt Academy](https://academy.trytentt.com).
 
-## Using Claude on the web instead
+## Using other tools
 
-Download any skill as a `.zip` from [tentt-academy-free-skills](https://github.com/trytentt/tentt-academy-free-skills) and upload it under **Settings → Capabilities → Skills**.
+This starter is set up for Claude Code (`CLAUDE.md` and `.claude/skills/`). The same skills work in other AI tools and agents that read `SKILL.md`, and in chat apps as project files. Install them with the steps in [How to add a skill](https://github.com/trytentt/tentt-academy-free-skills#how-to-add-a-skill) in the free-skills README.
 
 ## Updates
 
